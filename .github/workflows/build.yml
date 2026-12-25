@@ -1,0 +1,19 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Rozpakuj
+        run: unzip -o Walentynki-plugin*.zip -d rozpakowane
+      - name: Buduj
+        run: mvn -B -f rozpakowane/p/pom.xml package
+      - uses: actions/upload-artifact@v5
+        with:
+          name: Walentynki
+          path: rozpakowane/p/target/*.jar
